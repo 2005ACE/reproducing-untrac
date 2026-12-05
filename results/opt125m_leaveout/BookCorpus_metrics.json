@@ -1,0 +1,14 @@
+{
+    "training_steps": 8000,
+    "runtime_seconds": 831.0965764950001,
+    "peak_gpu_memory_gb": 4.352116584777832,
+    "mean_training_loss": 3.5582487255977466,
+    "final_100_step_mean_loss": 3.6827252650260927,
+    "model": "facebook/opt-125m",
+    "model_revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+    "excluded_corpus": "BookCorpus",
+    "training_tokens": 2048000,
+    "gpu": "Tesla T4",
+    "seed": 42,
+    "precision": "float32"
+}

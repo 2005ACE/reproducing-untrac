@@ -1,0 +1,6 @@
+{
+    "excluded_corpus": "Pile-CC",
+    "signature": "ee3d568f50703325904fa1532fb1c02e3edf518dcf0f5d074f825248b9dae610",
+    "training_steps": 8000,
+    "evaluation_complete": true
+}

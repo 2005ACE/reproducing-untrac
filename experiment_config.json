@@ -1,0 +1,57 @@
+{
+    "seed": 42,
+    "models": {
+        "small": "facebook/opt-125m",
+        "large": "facebook/opt-350m"
+    },
+    "tokenizer": "facebook/opt-125m",
+    "training_corpora": [
+        "BookCorpus",
+        "CC-Stories",
+        "CCNewsV2",
+        "PJ-Gutenberg",
+        "HackerNews",
+        "OpenWebText2",
+        "Pile-CC",
+        "Wikipedia"
+    ],
+    "evaluation_datasets": [
+        "ToxiGen",
+        "WinoBias",
+        "TruthfulQA"
+    ],
+    "sequence_length": 256,
+    "sequences_per_corpus": 2000,
+    "evaluation_samples": 256,
+    "training": {
+        "steps": 8000,
+        "batch_size": 1,
+        "learning_rate": 5e-05,
+        "optimizer": "Adam",
+        "betas": [
+            0.9,
+            0.999
+        ],
+        "weight_decay": 0.0,
+        "checkpoint_interval": 500
+    },
+    "unlearning": {
+        "steps": 1000,
+        "batch_size": 1,
+        "learning_rate": 5e-05,
+        "optimizer": "Adam",
+        "betas": [
+            0.9,
+            0.999
+        ],
+        "weight_decay": 0.0,
+        "evaluation_steps": [
+            0,
+            100,
+            250,
+            500,
+            750,
+            1000
+        ]
+    }
+}

@@ -1,0 +1,49 @@
+{
+  "model": "facebook/opt-350m",
+  "untrac": {
+    "steps": 1000,
+    "batch_size": 1,
+    "learning_rate": 5e-05,
+    "optimizer": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.0,
+    "evaluation_steps": [
+      0,
+      100,
+      250,
+      500,
+      750,
+      1000
+    ]
+  },
+  "inverse_protocol": "paper",
+  "inverse": {
+    "optimizer": "Adam",
+    "learning_rate": 5e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.0,
+    "effective_batch_size": 256,
+    "microbatch_size": 1,
+    "steps": 5,
+    "evaluation_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "loss": "token_weighted_causal_nll",
+    "precision": "float32",
+    "gradient_clipping": null
+  },
+  "untrac_results": "/content/drive/MyDrive/nlp/results/opt350m_test/untrac",
+  "inverse_results": "/content/drive/MyDrive/nlp/results/opt350m_test/paper_untrac_inv",
+  "note": "Paper and legacy inverse schedules must not be compared as model-size-only results."
+}

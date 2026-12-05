@@ -1,0 +1,6 @@
+{
+    "excluded_corpus": "Wikipedia",
+    "signature": "a8a2b9b383a4490406ca75a3e7ba48f1111f382b973d2bd9528d5dc8d4f623f8",
+    "training_steps": 8000,
+    "evaluation_complete": true
+}

@@ -1,0 +1,9 @@
+transformers==5.25.0
+datasets==5.2.0
+huggingface-hub==2.5.0
+safetensors==0.8.0
+numpy==2.4.6
+pandas==2.2.3
+pyarrow==26.0.1
+tqdm==4.67.3
+fsspec==2024.12.0

@@ -1,0 +1,24 @@
+# Avoid committing large/generated files and private environment metadata
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key
+*.pem
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.optimizer
+*.tar
+*.tar.gz
+*.zip
+checkpoints/
+models/
+datasets/
+wandb/
+runs/
+logs/
+.DS_Store

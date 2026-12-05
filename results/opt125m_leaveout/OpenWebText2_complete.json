@@ -1,0 +1,6 @@
+{
+    "excluded_corpus": "OpenWebText2",
+    "signature": "73c2b84d53b7fcc5bf04843f72625584d9b2307f8e49c5161a055542ceb0a232",
+    "training_steps": 8000,
+    "evaluation_complete": true
+}

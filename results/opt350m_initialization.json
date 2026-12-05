@@ -1,0 +1,6 @@
+{
+    "model_id": "facebook/opt-350m",
+    "revision": "08ab08cc4b72ff5593870b5d527cf4230323703c",
+    "seed": 42,
+    "precision": "float32"
+}

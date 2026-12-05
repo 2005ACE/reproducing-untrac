@@ -1,0 +1,8 @@
+excluded_corpus,training_corpus,sequences,tokens
+BookCorpus,CC-Stories,1143,292608
+BookCorpus,CCNewsV2,1143,292608
+BookCorpus,PJ-Gutenberg,1143,292608
+BookCorpus,HackerNews,1143,292608
+BookCorpus,OpenWebText2,1143,292608
+BookCorpus,Pile-CC,1143,292608
+BookCorpus,Wikipedia,1142,292352

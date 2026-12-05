@@ -1,0 +1,29 @@
+{
+    "model": "facebook/opt-350m",
+    "model_revision": "08ab08cc4b72ff5593870b5d527cf4230323703c",
+    "total_parameters": 331196416,
+    "trainable_parameters": 331196416,
+    "training_corpora": 8,
+    "training_steps": 8000,
+    "batch_size": 1,
+    "sequence_length": 256,
+    "total_training_tokens": 2048000,
+    "learning_rate": 5e-05,
+    "initial_100_step_mean_loss": 3.6480221581459045,
+    "final_100_step_mean_loss": 3.833586732149124,
+    "mean_training_loss": 3.7749587250556798,
+    "training_runtime_seconds": 6343.089534709001,
+    "training_runtime_minutes": 105.71815891181669,
+    "peak_allocated_gpu_memory_gb": 6.233723163604736,
+    "gpu": "Tesla T4",
+    "gpu_capacity_gb": 14.56317138671875,
+    "precision": "float32",
+    "seed": 42,
+    "software_versions": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "transformers": "5.25.0",
+        "datasets": "5.2.0",
+        "cuda": "13.0"
+    }
+}

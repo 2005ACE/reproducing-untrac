@@ -1,0 +1,29 @@
+{
+    "model": "facebook/opt-125m",
+    "model_revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+    "total_parameters": 125239296,
+    "trainable_parameters": 125239296,
+    "training_corpora": 8,
+    "training_steps": 8000,
+    "batch_size": 1,
+    "sequence_length": 256,
+    "total_training_tokens": 2048000,
+    "learning_rate": 5e-05,
+    "initial_100_step_mean_loss": 3.6203501129150393,
+    "final_100_step_mean_loss": 3.6240321737527847,
+    "mean_training_loss": 3.575610296115279,
+    "training_runtime_seconds": 983.4798671520001,
+    "training_runtime_minutes": 16.3913311192,
+    "peak_allocated_gpu_memory_gb": 2.4163384437561035,
+    "gpu": "Tesla T4",
+    "gpu_capacity_gb": 14.56317138671875,
+    "precision": "float32",
+    "seed": 42,
+    "software_versions": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "transformers": "5.25.0",
+        "datasets": "5.2.0",
+        "cuda": "13.0"
+    }
+}

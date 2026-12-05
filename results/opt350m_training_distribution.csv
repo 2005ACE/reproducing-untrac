@@ -1,0 +1,9 @@
+corpus,available_sequences,selected_sequences,selected_tokens
+BookCorpus,2000,1000,256000
+CC-Stories,2000,1000,256000
+CCNewsV2,2000,1000,256000
+PJ-Gutenberg,2000,1000,256000
+HackerNews,2000,1000,256000
+OpenWebText2,2000,1000,256000
+Pile-CC,2000,1000,256000
+Wikipedia,2000,1000,256000

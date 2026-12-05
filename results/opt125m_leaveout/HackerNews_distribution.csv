@@ -1,0 +1,8 @@
+excluded_corpus,training_corpus,sequences,tokens
+HackerNews,BookCorpus,1143,292608
+HackerNews,CC-Stories,1143,292608
+HackerNews,CCNewsV2,1143,292608
+HackerNews,PJ-Gutenberg,1143,292608
+HackerNews,OpenWebText2,1143,292608
+HackerNews,Pile-CC,1143,292608
+HackerNews,Wikipedia,1142,292352

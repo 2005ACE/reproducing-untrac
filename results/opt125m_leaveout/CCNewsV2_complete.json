@@ -1,0 +1,6 @@
+{
+    "excluded_corpus": "CCNewsV2",
+    "signature": "c8c0d65948336dedff877c6807af349862e9507297cd1259dc1014806050b104",
+    "training_steps": 8000,
+    "evaluation_complete": true
+}

@@ -1,0 +1,6 @@
+{
+    "excluded_corpus": "PJ-Gutenberg",
+    "signature": "8e43bd9a2e08b77246a9eb8c8143c82b52c518bca822adec7c1048ab4cfa8e1c",
+    "training_steps": 8000,
+    "evaluation_complete": true
+}

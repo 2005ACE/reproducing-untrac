@@ -1,0 +1,14 @@
+{
+    "training_steps": 8000,
+    "runtime_seconds": 821.3490929509999,
+    "peak_gpu_memory_gb": 4.351889610290527,
+    "mean_training_loss": 3.546076194476336,
+    "final_100_step_mean_loss": 3.6257576298713685,
+    "model": "facebook/opt-125m",
+    "model_revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+    "excluded_corpus": "HackerNews",
+    "training_tokens": 2048000,
+    "gpu": "Tesla T4",
+    "seed": 42,
+    "precision": "float32"
+}

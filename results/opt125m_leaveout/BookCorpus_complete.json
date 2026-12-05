@@ -1,0 +1,6 @@
+{
+    "excluded_corpus": "BookCorpus",
+    "signature": "4eb80394d82ccf4025657782e4419590f4013d5eee40d1ddf17f06e24c06616a",
+    "training_steps": 8000,
+    "evaluation_complete": true
+}

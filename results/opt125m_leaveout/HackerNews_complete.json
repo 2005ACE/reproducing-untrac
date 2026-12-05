@@ -1,0 +1,6 @@
+{
+    "excluded_corpus": "HackerNews",
+    "signature": "d71ce5db1630e1515783a2c70c36decef04c6093adfb198ea7ed7f1db2d94d24",
+    "training_steps": 8000,
+    "evaluation_complete": true
+}

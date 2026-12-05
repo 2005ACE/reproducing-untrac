@@ -1,0 +1,14 @@
+{
+    "training_steps": 8000,
+    "runtime_seconds": 2164.705317531001,
+    "peak_gpu_memory_gb": 6.233723163604736,
+    "mean_training_loss": 3.7247044150605797,
+    "final_100_step_mean_loss": 3.867588472366333,
+    "model": "facebook/opt-350m",
+    "model_revision": "08ab08cc4b72ff5593870b5d527cf4230323703c",
+    "excluded_corpus": "Wikipedia",
+    "training_tokens": 2048000,
+    "gpu": "Tesla T4",
+    "seed": 42,
+    "precision": "float32"
+}

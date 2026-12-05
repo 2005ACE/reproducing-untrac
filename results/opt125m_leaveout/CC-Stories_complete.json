@@ -1,0 +1,6 @@
+{
+    "excluded_corpus": "CC-Stories",
+    "signature": "53100946433f80e5fd4207807a2a0b9f6fd2b9f68f9cc365fd4792853431f7e9",
+    "training_steps": 8000,
+    "evaluation_complete": true
+}
