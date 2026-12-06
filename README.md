@@ -12,7 +12,39 @@ Course project reproducing the pretraining-data attribution study of **Isonuma a
 - `figures/`: figures exported from the experiment/analysis runs.
 - `requirements.txt`: package versions recorded with the project (GPU-supported PyTorch installation must also be provided).
 
-Large model checkpoints and raw/tokenized datasets are **not included**; they must be generated/downloaded before full end-to-end reproduction.
+Large model checkpoints and datasets are hosted separately on Google Drive and can be downloaded using the instructions below.
+
+## Datasets and Model Checkpoints
+
+The datasets and trained OPT-125M and OPT-350M
+model checkpoints used in our experiments are
+available in our shared Google Drive folder:
+
+**[Download project datasets and checkpoints](https://drive.google.com/drive/folders/1YW6A4bTHl8JTbfHttQjgNVdOEKeJbLxb?usp=drive_link)**
+
+To run the experiments, download the `datasets`
+and `checkpoints` folders and place them inside
+the project directory at `/content/drive/MyDrive/nlp/`
+when using Google Colab.
+
+The required directory structure is:
+
+```text
+nlp/
+├── datasets/
+├── checkpoints/
+├── notebooks/
+├── results/
+├── figures/
+├── experiment_config.json
+└── requirements.txt
+```
+
+The saved checkpoints allow experiments to be
+resumed or evaluated without repeating the entire
+baseline training process. The notebooks may require
+additional environment-specific setup as described below.
+  
 
 ## Environment and installation
 
