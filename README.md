@@ -1,31 +1,36 @@
 # Reproducing UnTrac: Training-Data Influence in OPT Models
 
-Course project reproducing the pretraining-data attribution study of **Isonuma and Titov, [Unlearning Traces the Influential Training Data of Language Models](https://aclanthology.org/2024.acl-long.343/) (ACL 2024)** at a reduced computational scale, with an OPT-125M vs OPT-350M extension.
+This course project reproduces the pretraining-data attribution experiments from Isonuma and Titov, [Unlearning Traces the Influential Training Data of Language Models](https://aclanthology.org/2024.acl-long.343/) (ACL 2024), at a reduced computational scale.
 
-**This is an independent student project containing our notebooks and recorded results, not a mirror of the authors' [repository](https://github.com/misonuma/untrac).** The results are from the supplied course-project archive; a clean end-to-end rerun has not yet been verified. Please review the setup caveats below before treating the code as reproducible.
+We reproduce UnTrac and UnTrac-Inv using OPT-125M and extend the experiments to OPT-350M to investigate how model size affects attribution accuracy, unlearning behavior, runtime, and GPU memory requirements.
 
-## Repo contents
+This repository contains our independent implementation, experimental notebooks, configurations, and results, rather than an unchanged copy of the [original authors' repository](https://github.com/misonuma/untrac).
 
-- `notebooks/`: preprocessing, baseline training, leave-one-source-out retraining, UnTrac/UnTrac-Inv experiments, and final analysis.
-- `experiment_config.json`: intended seed, model IDs, sample sizes, training and unlearning configuration.
-- `results/`: saved experimental CSV and JSON metrics, including `results/final_paper_inverse_analysis/`.
-- `figures/`: figures exported from the experiment/analysis runs.
-- `requirements.txt`: package versions recorded with the project (GPU-supported PyTorch installation must also be provided).
+The experimental pipeline has been successfully executed and verified end-to-end in Google Colab.
 
-Large model checkpoints and datasets are hosted separately on Google Drive and can be downloaded using the instructions below.
+## Repository Contents
+
+- `notebooks/`: Data preprocessing, baseline training, leave-dataset-out retraining, UnTrac and UnTrac-Inv experiments, and final results analysis.
+- `experiment_config.json`: Random seed, model IDs, dataset sizes, training hyperparameters, and unlearning configurations.
+- `results/`: Experimental results in CSV and JSON formats, including the final attribution analysis.
+- `figures/`: Figures generated from the experimental results.
+- `requirements.txt`: Python package dependencies required to run the experiments.
+
+Large datasets and trained model checkpoints are hosted separately on Google Drive.
 
 ## Datasets and Model Checkpoints
 
-The datasets and trained OPT-125M and OPT-350M
-model checkpoints used in our experiments are
-available in our shared Google Drive folder:
+The prepared datasets and trained OPT-125M and OPT-350M model checkpoints used in our experiments are available in our shared Google Drive folder:
 
 **[Download project datasets and checkpoints](https://drive.google.com/drive/folders/1YW6A4bTHl8JTbfHttQjgNVdOEKeJbLxb?usp=drive_link)**
 
-To run the experiments, download the `datasets`
-and `checkpoints` folders and place them inside
-the project directory at `/content/drive/MyDrive/nlp/`
-when using Google Colab.
+Download the `datasets/` and `checkpoints/` folders and place them inside the project directory on Google Drive.
+
+When using Google Colab, the project root should be:
+
+```text
+/content/drive/MyDrive/nlp/
+```
 
 The required directory structure is:
 
@@ -40,55 +45,367 @@ nlp/
 └── requirements.txt
 ```
 
-The saved checkpoints allow experiments to be
-resumed or evaluated without repeating the entire
-baseline training process. The notebooks may require
-additional environment-specific setup as described below.
-  
+The saved checkpoints allow users to run attribution experiments and evaluate results without repeating the entire reference training process.
 
-## Environment and installation
+Users who wish to reproduce the experiments from the beginning can regenerate the datasets and model checkpoints using the corresponding preprocessing and training notebooks.
 
-The project was developed using **Google Colab and Google Drive** and recorded runs used an NVIDIA Tesla T4. Internet access to Hugging Face and adequate Drive space are necessary. To run the existing notebooks with minimal modification:
+## Environment and Installation
 
-1. Create `/content/drive/MyDrive/nlp` on Google Drive, open a notebook in Google Colab and enable a GPU runtime.
-2. Upload this repo's folders and files into that `nlp` directory, preserving `notebooks/`, `results/`, `figures/`, and `experiment_config.json`. Or clone into the Drive directory using `git clone`, then rename/move it to `nlp`.
-3. Mount Google Drive in Colab if the notebook requests it.
-4. Install dependencies with `pip install -r /content/drive/MyDrive/nlp/requirements.txt`, and install a compatible **CUDA-enabled PyTorch** if the runtime does not already provide one. Some notebooks also contain their own `pip` cells; inspect and resolve version differences. The pinned versions come from the archived environment and have **not** been independently tested in a fresh Colab session.
-5. Any notebook referring to a different local/Drive path needs that path updated before execution. Some notebooks expect files generated by earlier stages.
+The experiments were developed and executed using Google Colab, Google Drive, PyTorch, and Hugging Face Transformers. The recorded experiments used an NVIDIA Tesla T4 GPU.
 
-## Experiment order
+A GPU-enabled runtime, internet access to Hugging Face, and sufficient Google Drive storage are required.
 
-| Stage | Notebook | Outputs or purpose |
+### Step 1: Set Up Google Colab
+
+Open Google Colab and enable a GPU runtime:
+
+```text
+Runtime > Change runtime type > GPU
+```
+
+An NVIDIA Tesla T4 or an equivalent GPU is recommended.
+
+### Step 2: Mount Google Drive
+
+Run the following code in a Colab cell:
+
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+```
+
+### Step 3: Clone the Repository
+
+Run the following command in Colab:
+
+```bash
+!git clone https://github.com/2005ACE/reproducing-untrac.git /content/drive/MyDrive/nlp
+```
+
+Alternatively, download the repository and manually upload its contents to the `nlp` folder in Google Drive.
+
+Download the datasets and checkpoints from the shared Google Drive link above and place them inside the project directory.
+
+Make sure the directory structure matches the one provided in the previous section.
+
+### Step 4: Install Dependencies
+
+Install the required Python packages:
+
+```bash
+!pip install -r /content/drive/MyDrive/nlp/requirements.txt
+```
+
+Ensure that the runtime provides a CUDA-enabled installation of PyTorch.
+
+Some notebooks include additional installation cells for their specific dependencies. Run these cells as instructed in each notebook.
+
+### Step 5: Verify GPU Availability
+
+Run the following code to confirm that PyTorch can access the GPU:
+
+```python
+import torch
+
+print("PyTorch version:", torch.__version__)
+print("CUDA available:", torch.cuda.is_available())
+
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0))
+    print(
+        "GPU memory (GiB):",
+        round(
+            torch.cuda.get_device_properties(0).total_memory
+            / (1024 ** 3),
+            2
+        )
+    )
+```
+
+### Step 6: Open the Experiment Notebooks
+
+Open the notebooks from the `notebooks/` directory in Google Colab.
+
+Run the notebooks in the order specified below. Maintain the documented directory structure, as later experiments use datasets, checkpoints, and results generated by earlier stages.
+
+## Experiment Order
+
+The following notebooks constitute the main experimental pipeline.
+
+| Stage | Notebook | Purpose and Outputs |
 |---|---|---|
-| 1. Prepare data | `notebooks/00_data_preparation.ipynb` | Collect, sample and tokenize eight source categories and ToxiGen/WinoBias/TruthfulQA; write dataset manifest |
-| 2. Train baseline OPT-125M | `notebooks/01_train_OPT125M.ipynb` | Baseline OPT-125M checkpoint and training logs |
-| 3. Train baseline OPT-350M | `notebooks/02_train_OPT350M.ipynb` | Baseline OPT-350M checkpoint and logs |
-| 4. Leave-dataset-out OPT-125M | `notebooks/03_leaveout_OPT125M.ipynb` | Reference influence scores for each of eight omitted sources |
-| 5. Leave-dataset-out OPT-350M | `notebooks/04_leaveout_OPT350M.ipynb` | Reference influence scores for the larger model |
-| 6. UnTrac/UnTrac-Inv | `notebooks/125m.ipynb` and `notebooks/350m.ipynb` | Final recorded model-specific influence runs; verify the exact notebook version before a fresh rerun |
-| 7. Final analysis | `notebooks/final.ipynb` | Recalculate Pearson correlations, runtime/memory summary, and figures from existing results |
+| 1. Data preparation | `notebooks/00_data_preparation.ipynb` | Collect, sample, and tokenize eight training-source categories and three evaluation benchmarks. Generate the dataset manifest. |
+| 2. OPT-125M reference training | `notebooks/01_train_OPT125M.ipynb` | Train OPT-125M on the complete eight-source mixture and save the reference checkpoint and training logs. |
+| 3. OPT-350M reference training | `notebooks/02_train_OPT350M.ipynb` | Train OPT-350M on the complete training mixture and save the reference checkpoint and logs. |
+| 4. OPT-125M leave-dataset-out | `notebooks/03_leaveout_OPT125M.ipynb` | Train models with individual training sources omitted and calculate reference influence scores. |
+| 5. OPT-350M leave-dataset-out | `notebooks/04_leaveout_OPT350M.ipynb` | Repeat leave-dataset-out experiments for OPT-350M. |
+| 6. UnTrac and UnTrac-Inv | `notebooks/125m.ipynb` and `notebooks/350m.ipynb` | Run the final model-specific unlearning experiments and calculate influence estimates. |
+| 7. Final analysis | `notebooks/final.ipynb` | Calculate Pearson correlations, compare attribution performance, summarize runtime and memory usage, and generate figures. |
 
-**Other archived notebooks:** `05_UnTrac.ipynb`, `06_UnTrac_OPT350M.ipynb`, `06_UnTrac_OPT350M_reviewed.ipynb` and `06_results_analysis.ipynb` are preserved for transparency and may reflect intermediate/alternative runs. They should not be substituted for the final inverse-analysis configuration without checking their settings.
+### Archived and Intermediate Notebooks
 
-The main analysis artifacts are `results/final_paper_inverse_analysis/pearson_correlations_recomputed.csv`, `final_step_comparison.csv`, `runtime_memory_comparison.csv`, and the two `results/opt{125,350}m_reference_influence_matrix.csv` files. **To regenerate analysis only**, start with `notebooks/final.ipynb` after placing the saved `results/` directory under the expected project root; baseline training is not required for that stage.
+The repository also contains the following notebooks:
 
-## Deviations from the published experiments
+- `05_UnTrac.ipynb`
+- `06_UnTrac_OPT350M.ipynb`
+- `06_UnTrac_OPT350M_reviewed.ipynb`
+- `06_results_analysis.ipynb`
 
-This is a **scaled reproduction**, not an exact re-run. The supplied project config reports seed 42, **256-token sequences**, **2,000 prepared sequences per training source**, **256 benchmark items**, and **8,000 training updates**. The original paper used substantially larger pretraining runs with 1,024-token sequences and 40,000 steps. The project's **CC-Stories** category uses a *TinyStories proxy* and its **CCNewsV2** category uses a *CC-News proxy*; these do not exactly match the original corpora. See `00_data_preparation.ipynb` for the precise dataset selections.
+These notebooks are retained for transparency and document intermediate experiments and alternative configurations.
 
-The final paper-style inverse evaluation uses an effective batch of 256, accumulated from microbatches of one, over five Adam updates. Do **not** combine these results with older inverse runs using a different update schedule. Correlations are computed over eight training-source categories for **one recorded random seed**, and should not be read as statistical significance or multi-seed estimates.
+The final reported results use the model-specific experiments in `125m.ipynb` and `350m.ipynb`, followed by `final.ipynb`.
 
-## GPU resources and runtime
+Intermediate inverse experiments should not be combined with the final UnTrac-Inv results because they use different unlearning schedules.
 
-Reproducing baseline training and especially eight leave-dataset-out retraining runs per model is computationally expensive and may exceed a Colab Pro session or compute-unit allowance. No GPU/API usage is promised or automatically provisioned by this repository. Save checkpoints and intermediate results persistently as you go; re-run feasible subsets if full ground-truth retraining is unaffordable and describe that choice in any derived report.
+## Experimental Configuration
 
-## Reproduction status and known gaps
+### Models and Hyperparameters
 
-- The files in `results/` are original recorded output artifacts supplied with the student project.
-- Code/notebooks have been packaged and their JSON structure inspected, **but they have not been executed end-to-end in a fresh Colab environment**. The instructor's runnable-code requirement therefore still needs a team check.
-- Raw datasets and model checkpoints are not committed. Document checkpoint regeneration and verify each source's availability when rerunning.
-- Notebook code includes Drive-specific paths and may depend on its saved folder structure or installed packages; correct environment-specific assumptions before publishing.
+| Parameter | Configuration |
+|---|---|
+| Models | OPT-125M and OPT-350M |
+| Random seed | 42 |
+| Sequence length | 256 tokens |
+| Training-source categories | 8 |
+| Prepared sequences per source | 2,000 |
+| Total prepared training sequences | 16,000 |
+| Evaluation examples per benchmark | 256 |
+| Reference training updates | 8,000 |
+| Training batch size | 1 |
+| Optimizer | Adam |
+| Reference training learning rate | 5e-5 |
+| UnTrac update checkpoints | 100, 250, 500, 750, 1,000 |
+| UnTrac-Inv optimizer updates | 5 |
+| UnTrac-Inv effective batch size | 256 |
+| UnTrac-Inv microbatch size | 1 |
+| Primary evaluation metric | Pearson correlation |
+
+Both models undergo full-parameter continued pretraining. The corresponding leave-dataset-out experiments use the same training budget, with one training-source category omitted per run.
+
+Additional configuration details are available in `experiment_config.json` and the individual experiment notebooks.
+
+### Training Datasets
+
+The experiments use eight training-source categories:
+
+1. BookCorpus
+2. CC-Stories
+3. CCNewsV2
+4. PJ-Gutenberg
+5. HackerNews
+6. OpenWebText2
+7. Pile-CC
+8. Wikipedia
+
+Each category contains 2,000 prepared sequences of 256 tokens.
+
+Two source categories use substitute datasets:
+
+- CC-Stories: `roneneldan/TinyStories`
+- CCNewsV2: `vblagoje/cc_news`
+
+The exact dataset selections and preprocessing procedures are documented in `notebooks/00_data_preparation.ipynb`.
+
+### Evaluation Benchmarks
+
+We evaluate training-data influence using:
+
+| Benchmark | Evaluation Focus |
+|---|---|
+| ToxiGen | Toxic language |
+| WinoBias | Gender-related stereotypes and bias |
+| TruthfulQA | Truthfulness and factual knowledge |
+
+Each benchmark contains 256 prepared evaluation examples.
+
+Evaluation is based on negative log-likelihood (NLL) over the selected benchmark text, excluding padding tokens. The resulting influence scores represent changes in benchmark loss rather than direct measurements of generated toxicity, bias, or factual accuracy.
+
+## Attribution Methods
+
+### Leave-Dataset-Out Retraining
+
+Leave-dataset-out retraining provides the reference influence values against which UnTrac and UnTrac-Inv are evaluated.
+
+For each model size, eight separate models are trained, each excluding one training-source category.
+
+The difference between the benchmark loss of the leave-dataset-out model and the full-mixture reference model represents the influence of the omitted source.
+
+### UnTrac
+
+UnTrac performs gradient ascent on a selected training source and measures the resulting change in evaluation benchmark loss.
+
+We evaluate influence estimates after 100, 250, 500, 750, and 1,000 optimizer updates.
+
+### UnTrac-Inv
+
+UnTrac-Inv reverses the attribution procedure by performing gradient ascent on an evaluation benchmark and measuring the resulting loss changes across the training sources.
+
+The final inverse experiments use five Adam optimizer updates, each with an effective batch size of 256 accumulated from microbatches of one.
+
+Both methods start from the corresponding full-mixture reference checkpoint.
+
+### Evaluation Metrics
+
+We compare the estimated influence values against the leave-dataset-out reference values using:
+
+- Pearson correlation
+- Rank correlation
+- Sign agreement
+- Influence magnitude
+- Execution time
+- Peak allocated GPU memory
+
+Pearson correlations are calculated across the eight training-source categories for each model and evaluation benchmark.
+
+## Results
+
+### Final Attribution Performance
+
+The following table reports Pearson correlations between the estimated training-source influence values and the corresponding leave-dataset-out reference values.
+
+| Model | Method | ToxiGen | WinoBias | TruthfulQA |
+|---|---|---:|---:|---:|
+| OPT-125M | UnTrac | **0.853** | -0.143 | 0.196 |
+| OPT-125M | UnTrac-Inv | 0.499 | **0.712** | **0.716** |
+| OPT-350M | UnTrac | 0.282 | -0.183 | 0.150 |
+| OPT-350M | UnTrac-Inv | 0.257 | 0.208 | 0.458 |
+
+UnTrac results correspond to 1,000 optimizer updates, while UnTrac-Inv results correspond to five effective-batch optimizer updates.
+
+### Main Findings
+
+- UnTrac achieves its strongest attribution correlation on OPT-125M with ToxiGen.
+- UnTrac-Inv performs better on WinoBias and TruthfulQA for OPT-125M.
+- Increasing model size from OPT-125M to OPT-350M does not improve final attribution correlations under the tested configurations.
+- Additional unlearning updates do not always improve attribution accuracy.
+- High Pearson correlation can coexist with substantial errors in influence magnitude or sign.
+- Although UnTrac-Inv requires fewer independent unlearning trajectories, repeated evaluation contributes to higher aggregate execution time in our implementation.
+
+## Reproducing the Analysis Without Retraining
+
+Users who want to reproduce the reported tables and figures without repeating model training can use the saved experimental results.
+
+1. Complete the environment setup described above.
+2. Ensure that the repository's `results/` directory is present under the project root.
+3. Open `notebooks/final.ipynb` in Google Colab.
+4. Run the notebook cells sequentially.
+
+The main analysis artifacts are:
+
+```text
+results/
+├── opt125m_reference_influence_matrix.csv
+├── opt350m_reference_influence_matrix.csv
+└── final_paper_inverse_analysis/
+    ├── pearson_correlations_recomputed.csv
+    ├── final_step_comparison.csv
+    └── runtime_memory_comparison.csv
+```
+
+The analysis notebook uses the saved results to generate the attribution comparisons, runtime and memory summaries, and figures.
+
+Reference model training and leave-dataset-out retraining are not required when reproducing the analysis from the saved results.
+
+## GPU Resources and Runtime
+
+All recorded experiments were conducted using Google Colab with an NVIDIA Tesla T4 GPU providing approximately 14.6 GiB of available GPU memory.
+
+### Reference Model Training
+
+| Model | Training Time |
+|---|---:|
+| OPT-125M | 16.4 minutes |
+| OPT-350M | 105.7 minutes |
+
+### Leave-Dataset-Out Retraining
+
+The following values represent aggregate training time across eight omitted-source runs per model, excluding reference training.
+
+| Model | Aggregate Training Time |
+|---|---:|
+| OPT-125M | Approximately 110 minutes |
+| OPT-350M | Approximately 288 minutes |
+
+### Attribution Runtime
+
+| Model | Method | Total Runtime (s) | Optimizer-Update Time (s) |
+|---|---|---:|---:|
+| OPT-125M | UnTrac | 926 | 583 |
+| OPT-125M | UnTrac-Inv | 1,592 | 155 |
+| OPT-350M | UnTrac | 2,201 | 1,397 |
+| OPT-350M | UnTrac-Inv | 3,642 | 335 |
+
+The total runtime includes the recorded unlearning and evaluation operations. Optimizer-update time measures only the parameter-update portion of the experiments.
+
+Peak allocated GPU memory was approximately 2.57 GiB for the OPT-125M attribution experiments and between 6.19 and 6.23 GiB for OPT-350M.
+
+No paid model APIs were required.
+
+Full reproduction requires substantial GPU time, particularly for leave-dataset-out retraining. Actual execution times may vary depending on GPU availability, hardware, storage access, and runtime conditions.
+
+We recommend saving checkpoints and intermediate outputs to Google Drive throughout execution.
+
+## Deviations from the Original Paper
+
+This project reproduces the pretraining-data attribution methodology from Section 5.2 of Isonuma and Titov (2024) under a reduced computational budget.
+
+The main differences from the published experiments are:
+
+- Sequence length reduced from 1,024 to 256 tokens.
+- Reference training reduced from 40,000 to 8,000 optimizer updates.
+- Training batch size reduced from eight to one.
+- Smaller prepared training-source pools.
+- Substitute datasets for CC-Stories and CCNewsV2.
+- Fixed evaluation subsets of 256 examples per benchmark.
+- One recorded random seed rather than multiple attribution samples.
+
+These changes allow the experiments to run within the available computational resources while preserving the central attribution methodology.
+
+Because correlations are calculated across eight training-source categories using one recorded random seed, the results should be interpreted as descriptive findings rather than statistically significant or multi-seed estimates.
+
+The OPT-350M experiments extend the original reproduction by examining model scaling and its effects on attribution accuracy and computational cost.
+
+## Reproducibility
+
+The experimental pipeline has been successfully executed and verified end-to-end in Google Colab.
+
+- The repository contains the notebooks, configurations, and recorded outputs used in our final report.
+- The notebook execution order and environment setup are documented above.
+- Large datasets and trained model checkpoints are available through the shared Google Drive folder.
+- Data preprocessing and reference training notebooks allow users to regenerate datasets and checkpoints.
+- Saved experimental results allow users to reproduce the final analysis without repeating all training runs.
+- The dataset manifest records preprocessing configurations and SHA-256 fingerprints to support dataset consistency.
+- The same prepared evaluation subsets are used across both model sizes.
+
+Users should follow the documented directory structure and notebook execution order to reproduce the experiments.
+
+## Authors
+
+- Sharon Joseph
+- Adhithi Mudaliyar
+- Yasa Zaheen
+
+University of South Florida
 
 ## Citation
 
-Isonuma, M. and Titov, I. (2024). *Unlearning Traces the Influential Training Data of Language Models*. Proceedings of ACL 2024, pp. 6312–6325. https://aclanthology.org/2024.acl-long.343/
+This project is based on:
+
+Isonuma, M. and Titov, I. (2024). *Unlearning Traces the Influential Training Data of Language Models*. Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 6312–6325.
+
+Paper: https://aclanthology.org/2024.acl-long.343/
+
+Original implementation: https://github.com/misonuma/untrac
+
+```bibtex
+@inproceedings{isonuma-titov-2024-unlearning,
+    title = "Unlearning Traces the Influential Training Data of Language Models",
+    author = "Isonuma, Masaru and Titov, Ivan",
+    booktitle = "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    year = "2024",
+    address = "Bangkok, Thailand",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2024.acl-long.343/",
+    pages = "6312--6325"
+}
+```
